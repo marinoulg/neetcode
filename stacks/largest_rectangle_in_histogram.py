@@ -10,6 +10,7 @@ class Solution:
         # 2. Check (max) width
         max_width = len(heights)
         print("max_width:", max_width)
+        print()
 
         # 3. Check (max) rectangle
             # by checking each column inidividually against the next one (in both sides)
@@ -32,6 +33,7 @@ class Solution:
 
                 next_ = consecutives[0]
                 # print("next:", next_)
+                print("consecutives:", consecutives, cons_copy)
 
                 if next_ >= min_cons:
                     cons_copy.append(min_cons)
@@ -104,8 +106,35 @@ class Solution:
 
 
 
-print(Solution().largestRectangleArea(heights = [7,1,7,2,2,4])) # expect 8
-print()
-print(Solution().largestRectangleArea(heights = [1,3,7])) # expect 7 -- True10
-print()
-print(Solution().largestRectangleArea(heights=[2,1,5,6,2,3])) # expect 10 -- True
+# print(Solution().largestRectangleArea(heights = [7,1,7,2,2,4])) # expect 8
+# print()
+# print(Solution().largestRectangleArea(heights = [1,3,7])) # expect 7 -- True10
+# print()
+# print(Solution().largestRectangleArea(heights=[2,1,5,6,2,3])) # expect 10 -- True
+
+consecutives =  [7, 2, 1, 4]
+min_cons = 7
+cons_copy = []
+if consecutives != []:
+    for i in reversed(range(1, len(consecutives))):
+        elem = consecutives[i]
+        next_ = consecutives[i-1]
+        # print(elem, next_)
+        if elem >= min_cons and next_ >= min_cons:
+            cons_copy.append(min_cons)
+
+    # next_ = consecutives[0]
+    # print("next:", next_)
+    print("consecutives:", consecutives, cons_copy)
+
+
+
+#     if next_ >= min_cons:
+#         cons_copy.append(min_cons)
+
+#     if cons_copy != []:
+#         max_rectangle = cons_copy[0]*len(cons_copy)
+#         print(f"mini: {min_cons} — cons_copy: {cons_copy}", end=": ")
+#         print("max_rectangle:",max_rectangle)
+#         print(max_rectangle)
+# else: print(0)
