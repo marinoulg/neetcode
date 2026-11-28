@@ -74,11 +74,11 @@ class Solution:
 
         target_tmp = {}
         c = 0
+        pos = position
         while sorted_cars != [] and round <=10:
             round+= 1
             ordering_cars, pos, speed = result_one_round(sorted_cars, ordering_cars, round)
             sorted_cars, ordering_cars = ordering_cars_closer_to_target(pos, speed)
-            print(f"round {round}: {pos} - {speed}")
 
             target_achieved = arrive_at_destination_yet(pos, target)
             # print()
@@ -115,6 +115,8 @@ class Solution:
             for elem in to_del:
                 del ordering_cars[elem]
 
+            print(f"round {round}: {pos} - {speed}")
+
         for elem in target_tmp:
             tmp_c = set()
             for el in target_tmp[elem]:
@@ -128,25 +130,25 @@ class Solution:
 
 # # ------------------------
 
-# print(Solution().carFleet(target=100,
-# position=[0,2,4],
-# speed=[4,2,1]))
-# print()
-# # #True should be 1
+print(Solution().carFleet(target=100,
+position=[0,2,4],
+speed=[4,2,1]))
+print()
+# should be 1
 
 # print(Solution().carFleet(target = 10, position = [4,1,0,7], speed = [2,2,1,1]))
 # print()
-# # #True should be 3
+# #True should be 3
 
 # print(Solution().carFleet(target = 10, position = [1,4], speed = [3,2]))
 # print()
-# # #True should be 1
+# #True should be 1
 
 # print(f"{Solution().carFleet(target=10,
 # position=[1,4],
 # speed=[3,2])}")
 # print()
-# # #True should be 1
+# #True should be 1
 
 print(Solution().carFleet(target=20,
 position=[6,2,17],
@@ -154,8 +156,8 @@ speed=[3,9,2]))
 print()
 # should be 2
 
-print(Solution().carFleet(target=10,
-position=[8,3,7,4,6,5],
-speed=[4,4,4,4,4,4]))
-#True should be 6
-print()
+# print(Solution().carFleet(target=10,
+# position=[8,3,7,4,6,5],
+# speed=[4,4,4,4,4,4]))
+# #True should be 6
+# print()
