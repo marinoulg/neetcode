@@ -13,25 +13,38 @@ class Solution:
             # print(min_cons)
             # print("consecutives:", consecutives)
 
+            remainder = []
             cons_copy = []
             if consecutives != []:
                 for i in reversed(range(1, len(consecutives))):
                     elem = consecutives[i]
                     next_ = consecutives[i-1]
                     # print(elem, next_)
-                    if elem >= min_cons and next_ >= min_cons:
-                        cons_copy.append(min_cons)
+                    if elem >= min_cons :
+                        if next_ >= min_cons:
+                            cons_copy.append(min_cons)
+                        else:
+                            cons_copy.append(min_cons)
 
-                next_ = consecutives[0]
-                # print("next:", next_)
-                # print("consecutives:", consecutives, cons_copy)
+                    else:
+                        remainder.append(cons_copy)
+                        cons_copy = []
+                    # print(elem, ":", cons_copy)
 
-                if next_ >= min_cons:
+                if consecutives[0] >= min_cons :
                     cons_copy.append(min_cons)
+                # print(consecutives[0], ":", cons_copy)
+                remainder.append(cons_copy)
 
-                if cons_copy != []:
-                    max_rectangle = cons_copy[0]*len(cons_copy)
-                    # print(f"mini: {min_cons} — cons_copy: {cons_copy}", end=": ")
+                # print("consecutives:", consecutives, cons_copy)
+                # print()
+                # print(remainder)
+                biggest = sorted(remainder, reverse=True)[0]
+                # print(biggest)
+
+                if biggest != []:
+                    max_rectangle = biggest[0]*len(biggest)
+                    # print(f"mini: {min_cons} — biggest: {biggest}", end=": ")
                     # print("max_rectangle:",max_rectangle)
                     return max_rectangle
                 else: return 0
@@ -39,19 +52,21 @@ class Solution:
             else: return 0
 
         def left_test(heights, res_list):
+            # print("LEFT ————————————————————")
             for i in range(len(heights)):
                 for elem in sorted(list(set(heights))):
                     left = (heights[:i+i])
-                    # print(left, elem)
+                    # print(left)
                     res_list.append(try_with_min(elem, left))
                 # print()
             return res_list
 
         def right_test(heights, res_list):
+            # print("RIGHT ————————————————————")
             for i in range(len(heights)):
                 for elem in sorted(list(set(heights))):
                     right = (heights[i:])
-                    # print(right, elem)
+                    # print(right)
                     res_list.append(try_with_min(elem, right))
                 # print()
             return res_list
@@ -67,8 +82,11 @@ class Solution:
 
 
 
-print(Solution().largestRectangleArea(heights = [7,1,7,2,2,4])) # expect 8
-print()
-print(Solution().largestRectangleArea(heights = [1,3,7])) # expect 7 -- True10
-print()
-print(Solution().largestRectangleArea(heights=[2,1,5,6,2,3])) # expect 10 -- True
+# print(Solution().largestRectangleArea(heights = [7,1,7,2,2,4])) # expect 8
+# print()
+# print(Solution().largestRectangleArea(heights = [1,3,7])) # expect 7 -- True10
+# print()
+# print(Solution().largestRectangleArea(heights=[2,1,5,6,2,3])) # expect 10 -- True
+
+heights=[4,2,0,3,2,5]
+print(Solution().largestRectangleArea(heights))
