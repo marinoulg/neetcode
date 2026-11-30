@@ -1,12 +1,9 @@
 class Solution:
     def search(self, nums: list[int], target: int) -> int:
-        if target not in nums:
-            return -1
-        else:
-            for i in range(len(nums)):
-                elem = nums[i]
-                if elem == target:
-                    return i
+        if target not in nums: return -1
+        else: return int("".join([str(i) if nums[i] == target else "" for i in range(len(nums))]))
+
+
 
 
 
